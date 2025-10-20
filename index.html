@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática Bíblica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="screen active">
+        <div class="splash-container">
+            <div class="text-8xl mb-6 animate-pulse">📘</div>
+            <h1 class="text-5xl font-bold text-amber-900 mb-4">Matemática Bíblica</h1>
+            <p class="text-xl text-amber-700 font-medium">Desafie sua mente. Fortaleça sua fé.</p>
+            <div class="w-full space-y-3 mt-8">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="splashProgress"></div>
+                </div>
+                <p class="text-sm text-amber-600">Carregando sabedoria...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="authScreen" class="screen">
+        <div class="auth-container">
+            <div class="card">
+                <div class="card-header">
+                    <div class="text-6xl mb-4">📘</div>
+                    <h2 class="card-title">Matemática Bíblica</h2>
+                </div>
+                <div class="card-content">
+                    <div class="tabs">
+                        <div class="tabs-list">
+                            <button class="tab-trigger active" data-tab="login">Entrar</button>
+                            <button class="tab-trigger" data-tab="register">Cadastrar</button>
+                            <button class="tab-trigger" data-tab="guest">Convidado</button>
+                        </div>
+
+                        <div class="tab-content active" id="login-tab">
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Senha</label>
+                                <input type="password" id="password" placeholder="••••••••">
+                            </div>
+                            <button class="btn btn-primary w-full" onclick="handleAuth('login')">
+                                <span class="btn-icon">🔑</span>
+                                Entrar
+                            </button>
+                        </div>
+
+                        <div class="tab-content" id="register-tab">
+                            <div class="form-group">
+                                <label for="name">Nome</label>
+                                <input type="text" id="name" placeholder="Seu nome">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">E-mail</label>
+                                <input type="email" id="reg-email" placeholder="seu@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Senha</label>
+                                <input type="password" id="reg-password" placeholder="••••••••">
+                            </div>
+                            <button class="btn btn-primary w-full" onclick="handleAuth('register')">
+                                <span class="btn-icon">👤</span>
+                                Cadastrar
+                            </button>
+                        </div>
+
+                        <div class="tab-content" id="guest-tab">
+                            <p class="text-gray-600">Jogue sem criar conta. Seu progresso não será salvo.</p>
+                            <button class="btn btn-primary w-full" onclick="handleAuth('guest')">
+                                <span class="btn-icon">🎮</span>
+                                Jogar como Convidado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Screen -->
+    <div id="menuScreen" class="screen">
+        <div class="container">
+            <!-- Header -->
+            <div class="header-card">
+                <button class="btn btn-outline btn-sm" onclick="toggleSidebar()">
+                    <span class="btn-icon">☰</span>
+                </button>
+
+                <div class="user-info">
+                    <div class="avatar">👨‍🦳</div>
+                    <div>
+                        <h2 id="userName">Jogador</h2>
+                        <div class="badges">
+                            <span class="badge badge-secondary">Nível 15</span>
+                            <span class="badge badge-primary">Discípulo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-stats">
+                    <div class="coins">
+                        <span class="coin-icon">🪙</span>
+                        <span id="userCoins" class="coin-amount">1250</span>
+                    </div>
+                    <div class="header-buttons">
+                        <button class="btn btn-outline btn-sm" onclick="showScreen('store')">
+                            <span class="btn-icon">🏪</span>
+                            Loja
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="showScreen('ranking')">
+                            <span class="btn-icon">📊</span>
+                            Ranking
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Modes -->
+            <div class="game-modes">
+                <h3 class="section-title">Modos de Jogo</h3>
+
+                <div class="mode-cards">
+                    <!-- Modo Livre -->
+                    <div class="mode-card mode-free" onclick="startGame('free')">
+                        <div class="mode-content">
+                            <div class="mode-icon">▶️</div>
+                            <div class="mode-info">
+                                <h4>Modo Livre</h4>
+                                <p>Jogue até errar • Gratuito • 2 min por questão</p>
+                            </div>
+                        </div>
+                        <div class="mode-stats">
+                            <p>Melhor pontuação:</p>
+                            <p class="score">850 pts</p>
+                        </div>
+                    </div>
+
+                    <!-- Duelo -->
+                    <div class="mode-card mode-duel" onclick="startGame('duel')">
+                        <div class="mode-content">
+                            <div class="mode-icon">⚔️</div>
+                            <div class="mode-info">
+                                <h4>Duelo</h4>
+                                <p>1v1 em tempo real • Aposte moedas</p>
+                            </div>
+                        </div>
+                        <div class="mode-stats">
+                            <p>Aposta mínima:</p>
+                            <p class="score">100 moedas</p>
+                        </div>
+                    </div>
+
+                    <!-- Maratona -->
+                    <div class="mode-card mode-marathon" onclick="startGame('marathon')">
+                        <div class="mode-content">
+                            <div class="mode-icon">👑</div>
+                            <div class="mode-info">
+                                <h4>Maratona</h4>
+                                <p>Fases progressivas • 3 vidas</p>
+                            </div>
+                        </div>
+                        <div class="mode-stats">
+                            <div class="hearts">
+                                <span class="heart">❤️</span>
+                                <span class="heart">❤️</span>
+                                <span class="heart">❤️</span>
+                            </div>
+                            <p>Fase atual:</p>
+                            <p class="score">Gênesis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-card">
+                <h3>Estatísticas Rápidas</h3>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-value" id="totalScore">8500</div>
+                        <div class="stat-label">Pontuação Total</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="gamesPlayed">42</div>
+                        <div class="stat-label">Partidas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="correctAnswers">156</div>
+                        <div class="stat-label">Acertos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="accuracyRate">74%</div>
+                        <div class="stat-label">Taxa de Acerto</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-container">
+            <!-- Header -->
+            <div class="game-header">
+                <div class="timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timeLeft" class="timer-text">2:00</span>
+                </div>
+                <div class="game-info">
+                    <p id="questionCounter">Questão 1/5</p>
+                    <p id="gameScore" class="score">0 pontos</p>
+                    <p id="streakCounter" class="streak" style="display: none;">Sequência: 0</p>
+                </div>
+                <div class="game-stats">
+                    <div class="lives" id="livesContainer" style="display: none;">
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                    </div>
+                    <div class="coins">
+                        <span class="coin-icon">🪙</span>
+                        <span id="gameCoins" class="coin-amount">1250</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Power-ups -->
+            <div class="power-ups">
+                <button class="power-up-btn" onclick="usePowerUp('hint')">
+                    <span class="power-up-icon">💡</span>
+                    <span class="power-up-cost">50</span>
+                </button>
+                <button class="power-up-btn" onclick="usePowerUp('eliminate')">
+                    <span class="power-up-icon">🚫</span>
+                    <span class="power-up-cost">100</span>
+                </button>
+                <button class="power-up-btn" onclick="usePowerUp('skip')">
+                    <span class="power-up-icon">⏩</span>
+                    <span class="power-up-cost">150</span>
+                </button>
+            </div>
+
+            <!-- Question -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="badge badge-secondary" id="difficultyBadge">Nível 1</span>
+                    <span class="badge" id="categoryBadge">Antigo Testamento</span>
+                </div>
+
+                <h2 id="questionText" class="question-text">
+                    Dias da criação + pedras de Davi - pares impuros na arca = ?
+                </h2>
+
+                <div id="hintBox" class="hint-box" style="display: none;">
+                    <div class="hint-header">
+                        <span class="hint-icon">💡</span>
+                        <span class="hint-title">Dica:</span>
+                    </div>
+                    <p class="hint-text">Lembre-se dos números bíblicos: criação (7), apóstolos (12), mandamentos (10)
+                    </p>
+                </div>
+
+                <div class="options-grid">
+                    <button class="option-btn" onclick="handleAnswer(0)">
+                        <span class="option-letter">A)</span>
+                        <span class="option-text">10</span>
+                    </button>
+                    <button class="option-btn" onclick="handleAnswer(1)">
+                        <span class="option-letter">B)</span>
+                        <span class="option-text">12</span>
+                    </button>
+                    <button class="option-btn" onclick="handleAnswer(2)">
+                        <span class="option-letter">C)</span>
+                        <span class="option-text">8</span>
+                    </button>
+                    <button class="option-btn" onclick="handleAnswer(3)">
+                        <span class="option-letter">D)</span>
+                        <span class="option-text">6</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div id="feedbackCard" class="feedback-card" style="display: none;">
+                <div class="feedback-content">
+                    <div class="feedback-header">
+                        <span id="feedbackIcon" class="feedback-icon">✅</span>
+                        <span id="feedbackTitle" class="feedback-title">Correto!</span>
+                        <span id="feedbackPoints" class="feedback-points" style="display: none;">+100 pontos</span>
+                    </div>
+                    <p id="feedbackExplanation" class="feedback-explanation">
+                        7 dias da criação + 5 pedras de Davi - 4 pares impuros = 8
+                    </p>
+                    <div id="biblicalText" class="biblical-text" style="display: none;">
+                        <div class="biblical-header">
+                            <span class="biblical-icon">📖</span>
+                            <span class="biblical-title">Referência Bíblica:</span>
+                        </div>
+                        <p class="biblical-passage">Gênesis 1:31, 1 Samuel 17:40, Gênesis 7:2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen">
+        <div class="game-over-container">
+            <div class="card">
+                <div class="card-content text-center">
+                    <div class="text-8xl mb-4">🏆</div>
+                    <h2 id="gameOverTitle" class="text-3xl font-bold">Fim de Jogo!</h2>
+                    <div class="game-over-stats">
+                        <p class="text-2xl">
+                            Pontuação: <span id="finalScore" class="font-bold">0</span>
+                        </p>
+                        <p class="text-lg text-gray-600">
+                            Questões corretas: <span id="correctCount">0</span>/<span id="totalQuestions">5</span>
+                        </p>
+                        <p id="coinsEarned" class="text-lg text-green-600" style="display: none;">
+                            +0 moedas ganhas!
+                        </p>
+                        <p id="bestStreak" class="text-lg text-orange-600" style="display: none;">
+                            Melhor sequência: 0
+                        </p>
+                    </div>
+                    <div class="game-over-buttons">
+                        <button class="btn btn-primary" onclick="restartGame()">
+                            <span class="btn-icon">🔄</span>
+                            Jogar Novamente
+                        </button>
+                        <button class="btn btn-outline" onclick="showScreen('menu')">
+                            <span class="btn-icon">🏠</span>
+                            Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar-content">
+            <div class="sidebar-header">
+                <h2>Menu</h2>
+                <button class="btn btn-outline btn-sm" onclick="toggleSidebar()">
+                    <span class="btn-icon">✕</span>
+                </button>
+            </div>
+
+            <div class="sidebar-menu">
+                <button class="sidebar-item" onclick="showScreen('profile'); toggleSidebar()">
+                    <span class="sidebar-icon">👤</span>
+                    Perfil
+                </button>
+                <button class="sidebar-item" onclick="showScreen('ranking'); toggleSidebar()">
+                    <span class="sidebar-icon">📊</span>
+                    Ranking
+                </button>
+                <button class="sidebar-item" onclick="showScreen('store'); toggleSidebar()">
+                    <span class="sidebar-icon">🏪</span>
+                    Loja
+                </button>
+                <button class="sidebar-item">
+                    <span class="sidebar-icon">❓</span>
+                    Regras
+                </button>
+                <button class="sidebar-item">
+                    <span class="sidebar-icon">📚</span>
+                    Bíblia
+                </button>
+                <button class="sidebar-item" onclick="showScreen('auth')">
+                    <span class="sidebar-icon">🚪</span>
+                    Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
